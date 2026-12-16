@@ -10,9 +10,9 @@ reports/*
 !reports/.gitkeep
 
 runs/*.log
-!docs/example-run/sample-night-shift.log
 
 .DS_Store
 *.log
+!docs/example-run/sample-night-shift.log
 coverage/
 dist/
