@@ -1,0 +1,22 @@
+﻿{
+  "name": "night-shift",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Night Shift: a crash-safe Omega agent crew that handles boring repo maintenance overnight.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "start": "node src/index.mjs",
+    "dev": "node src/index.mjs --demo --target ./sample-repo",
+    "demo": "node src/index.mjs --demo --target ./sample-repo",
+    "demo:crash": "node src/index.mjs --demo --target ./sample-repo --crash-after 2",
+    "demo:resume": "node src/index.mjs --demo --target ./sample-repo",
+    "check": "node --check src/index.mjs && node --check src/night-shift.mjs && node --check src/agents.mjs && node --check src/tools.mjs && node --check src/state.mjs && node --check src/log.mjs && node --check src/report.mjs",
+    "test": "node --test --test-reporter spec tests/night-shift.test.mjs"
+  },
+  "dependencies": {
+    "@future-agi/omega-core": "^1.4.1"
+  }
+}
