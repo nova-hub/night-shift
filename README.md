@@ -1,5 +1,8 @@
 # Night Shift — Dependency & Repo Health Night Crew
 
+[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=nova-hub_night-shift&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=nova-hub_night-shift&branch=main)
+[![CI](https://github.com/nova-hub/night-shift/actions/workflows/ci.yml/badge.svg)](https://github.com/nova-hub/night-shift/actions/workflows/ci.yml)
+
 > Built for the **WeMakeDevs Night Shift Hackathon** (Dec 17–23, 2026).  
 > **Build it with Tirion. Run it on Omega. Check it with SonarQube. Wake up to a morning report.**
 
@@ -244,12 +247,20 @@ SONARQUBE_PROJECT_KEY=your_project_key
 
 ---
 
+## Verified proof links
+
+- **Public repo:** https://github.com/nova-hub/night-shift
+- **CI passing on `main`:** https://github.com/nova-hub/night-shift/actions/workflows/ci.yml
+- **SonarQube Cloud quality gate:** https://sonarcloud.io/summary/new_code?id=nova-hub_night-shift&branch=main
+- **Example run log:** `docs/example-run/sample-night-shift.log`
+- **Example morning report:** `docs/example-run/sample-morning-report.md`
+
 ## Submission checklist
 
-- [ ] Public GitHub repo with this project
-- [ ] README explains what it does and how to run it
+- [x] Public GitHub repo with this project
+- [x] README explains what it does and how to run it
 - [ ] Tirion used to build/improve the project
-- [ ] SonarQube Cloud connected, quality gate passing on `main`
+- [x] SonarQube Cloud connected, quality gate passing on `main`
 - [ ] 6+ hour run log saved in `runs/`
 - [ ] Demo video ≤ 3 minutes showing Tirion + SonarQube + agents + pull-the-plug
 - [ ] Feedback form submitted
