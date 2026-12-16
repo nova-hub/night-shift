@@ -159,11 +159,12 @@ export async function planTasksWithAgent(app, planner, findings) {
       ? result.content
       : JSON.stringify(result?.content ?? {});
 
-  const jsonMatch = text.match(/\{[\s\S]*\}/);
-  if (!jsonMatch) return [];
+  const start = text.indexOf("{");
+  const end = text.lastIndexOf("}");
+  if (start === -1 || end === -1 || end < start) return [];
 
   try {
-    const parsed = JSON.parse(jsonMatch[0]);
+    const parsed = JSON.parse(text.slice(start, end + 1));
     const tasks = Array.isArray(parsed.tasks) ? parsed.tasks : [];
     return tasks.map((task, index) => ({
       id: String(task.id || `task-${index + 1}`),
