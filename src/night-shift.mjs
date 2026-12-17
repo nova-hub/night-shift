@@ -138,7 +138,12 @@ export async function main(argv = process.argv.slice(2)) {
 
   const logger = createLogger({ runsDir, runId: state.runId });
   logger.info("Night Shift starting", { targetRepo, resumed, runId: state.runId, pid: process.pid });
-  console.log(`Log file: ${logger.file}`);
+  console.log("");
+  console.log("🌙  NIGHT SHIFT — Omega agent crew");
+  console.log("   Repo maintenance while you sleep");
+  console.log(`   Run: ${state.runId}`);
+  console.log(`   Log: ${logger.file}`);
+  console.log("");
 
   if (resumed) {
     const event = {

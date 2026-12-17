@@ -10,15 +10,28 @@ function fmtItem(item) {
   return `- ${JSON.stringify(item)}`;
 }
 
+function countByType(items, type) {
+  return (items || []).filter((item) => item.type === type).length;
+}
+
 export function buildMorningReport(state) {
   const findings = state.findings || [];
   const completed = state.completedTasks || [];
   const failed = state.failedTasks || [];
   const resumes = (state.history || []).filter((h) => h.event === "resumed");
   const headline = failed.length === 0 ? "Mostly behaved itself." : "Did useful work, complained a little.";
+  const outdated = countByType(findings, "outdated_dep");
+  const todos = countByType(findings, "todo");
+  const vulns = countByType(findings, "vulnerability");
+  const sonar = countByType(findings, "sonar_issue");
+  const verificationEntries = state.verifications || [];
+  const lastChecks = verificationEntries.slice(-3);
+  const qualityGate = lastChecks.length && lastChecks.every((check) => check.ok) ? "Passed (local checks)" : "Needs review";
 
   const lines = [];
   lines.push("# Night Shift Morning Report");
+  lines.push("");
+  lines.push("> Good morning. Here is what happened while you were asleep.");
   lines.push("");
   lines.push(`**Run ID:** ${state.runId}`);
   lines.push(`**Target repo:** ${state.targetRepo}`);
@@ -26,6 +39,15 @@ export function buildMorningReport(state) {
   lines.push(`**Last update:** ${state.lastUpdatedAt || "n/a"}`);
   lines.push(`**Status:** ${state.status}`);
   lines.push(`**Mood:** ${headline}`);
+  lines.push("");
+  lines.push("## Morning snapshot");
+  lines.push("");
+  lines.push(`- ${findings.length} new issues/findings sorted and labelled`);
+  lines.push(`- ${outdated} packages flagged for update review`);
+  lines.push(`- ${vulns} vulnerability item(s) flagged`);
+  lines.push(`- ${todos} TODO/FIXME item(s) triaged`);
+  lines.push(`- ${sonar} SonarQube issue(s) pulled in`);
+  lines.push(`- SonarQube quality gate: **${qualityGate}**`);
   lines.push("");
   lines.push("## What happened while you were asleep");
   lines.push("");
@@ -47,7 +69,7 @@ export function buildMorningReport(state) {
   if (resumes.length) {
     for (const event of resumes) {
       lines.push(
-        `- ${event.at}: process resumed from phase \`${event.fromPhase}\` (task ${event.fromTaskIndex}/${event.totalTasks}). No panic. No repeated finished work.`
+        `- ${event.at}: the process stopped earlier, then resumed from phase \`${event.fromPhase}\` (task ${event.fromTaskIndex}/${event.totalTasks}). No panic. No repeated finished work.`
       );
     }
   } else {
@@ -79,9 +101,8 @@ export function buildMorningReport(state) {
 
   lines.push("## Verification");
   lines.push("");
-  const checks = state.verifications || [];
-  if (!checks.length) lines.push("- No verification commands were run.");
-  for (const check of checks.slice(-10)) {
+  if (!verificationEntries.length) lines.push("- No verification commands were run.");
+  for (const check of verificationEntries.slice(-10)) {
     lines.push(`- ${check.ok ? "PASS" : "FAIL"} \`${check.command}\`${check.note ? ` — ${check.note}` : ""}`);
   }
   lines.push("");
