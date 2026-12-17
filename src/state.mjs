@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 
 export function ensureDir(dir) {
@@ -24,8 +24,22 @@ export function saveState(stateDir, state) {
   const file = statePath(stateDir);
   const tmp = `${file}.tmp`;
   const next = { ...state, lastUpdatedAt: nowIso() };
-  writeFileSync(tmp, JSON.stringify(next, null, 2));
-  renameSync(tmp, file);
+  const payload = JSON.stringify(next, null, 2);
+
+  writeFileSync(tmp, payload, "utf8");
+  try {
+    renameSync(tmp, file);
+  } catch (error) {
+    // OneDrive/sync tools can occasionally remove the temp file before rename.
+    // Fall back to a direct write so the run can continue safely.
+    if (error?.code === "ENOENT") {
+      ensureDir(stateDir);
+      writeFileSync(file, payload, "utf8");
+      try { rmSync(tmp, { force: true }); } catch { /* ignore */ }
+      return next;
+    }
+    throw error;
+  }
   return next;
 }
 
